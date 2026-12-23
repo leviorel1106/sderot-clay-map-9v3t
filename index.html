@@ -1,0 +1,54 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="שדרות דרום בחימר"><meta property="og:description" content="מפה תלת־ממדית שאפשר לשוטט בה, ללחוץ על נקודות ולצאת לסיור."><meta property="og:image" content="https://leviorel1106.github.io/sderot-clay-map-9v3t/i/og.jpg"><style>:root{color-scheme:light}[hidden]{display:none!important}</style></head><body><title>שדרות דרום בחימר</title>
+<meta name="claude:search" content="מפה תלת־ממדית בסגנון חימר של שכונות האקדמיה ותקומת ישראל בשדרות דרום. אפשר לשוטט, ללחוץ על נקודות, להציג חינוך, דת וקהילה, ללכת מהרכבת למכללה ולעבור ליום או ללילה.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#3a2a2a;--paper:#fff6e6;--teal:#13877d;--pink:#d50f72;--sh:0 6px 20px rgba(80,40,20,.22)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#f3dfc2}
+body{font:16px/1.45 Rubik,Arial,sans-serif;color:var(--ink);direction:rtl;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#hd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:22px;pointer-events:none;transition:color .6s}
+h1{font-size:clamp(26px,3.4vw,42px);line-height:1;margin:0;font-weight:800}#hd p{margin:6px 0 0;font-weight:500}
+.night #hd{color:#fff2d8}
+#pins{position:fixed;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+.pin{position:absolute;top:0;left:0;pointer-events:auto;direction:rtl;white-space:nowrap;background:var(--paper);border-radius:14px;padding:7px 12px;font-weight:500;font-size:14px;margin-top:-10px;box-shadow:var(--sh);transition:opacity .25s,background .2s,color .2s}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:12px;margin-left:-1.5px;background:var(--paper);border-radius:0 0 3px 3px}
+.pin.big{font-weight:700;font-size:16px;background:var(--teal);color:#fff}.pin.big::after{background:var(--teal)}
+.pin.on,.pin.on::after{background:var(--pink);color:#fff}.pin.off{opacity:0;pointer-events:none}
+#bar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);display:flex;gap:6px;background:var(--paper);padding:7px;border-radius:20px;box-shadow:var(--sh);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#bar button{background:transparent;border-radius:14px;padding:0 14px;min-height:44px;white-space:nowrap;font-weight:500;flex:none}
+#bar button:hover{background:#f4e2c4}#bar button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#bar .go{background:var(--pink);color:#fff}#bar .go:hover{background:#b50b60}
+#bar i{font-style:normal;font-weight:700;margin-inline-start:4px}#bar span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+#card{position:fixed;right:22px;top:50%;transform:translateY(-50%);width:min(330px,calc(100vw - 32px));background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
+#card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}#card div{padding:16px 18px 18px}#card h2{margin:0 0 6px;font-size:22px;line-height:1.15}#card p{margin:0}
+#x{position:absolute;left:10px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--paper);font-size:22px;line-height:1}
+#clock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;border-radius:22px;padding:10px 22px 12px;text-align:center;box-shadow:var(--sh);white-space:nowrap}
+#clock b{font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}#clock div{font-size:14px}
+#tip{position:fixed;top:0;left:0;background:var(--ink);color:var(--paper);padding:5px 11px;border-radius:10px;font-size:14px;pointer-events:none}
+#nt{position:fixed;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);font-size:13px;opacity:.75;pointer-events:none;transition:color .6s}.night #nt{color:#fff2d8}
+#ld{position:fixed;inset:0;background:rgba(243,223,194,.55);display:grid;place-items:center;transition:opacity .8s,visibility .8s}#ld.bye{opacity:0;visibility:hidden}#ld b{font-size:20px}
+[hidden]{display:none!important}
+@media(max-width:760px){#bar{left:12px;right:12px;transform:none}#card{right:12px;left:12px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);transform:none;display:flex}#card img{width:38%;aspect-ratio:auto}#card div{flex:1;padding:12px 14px}#card h2{font-size:18px;padding-inline-end:36px}#card p{font-size:14px;padding-inline-end:10px}#x{left:4px;top:4px}#nt{display:none}.pin{font-size:13px;padding:6px 10px}.pin.big{font-size:14px}#clock{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 90px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lost #c,.lost #pins,.lost #tip,.lost #bar{visibility:hidden}
+#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#back{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);border-radius:22px;padding:18px 22px;text-align:center;box-shadow:var(--sh);width:min(320px,calc(100vw - 32px))}#back p{margin:0 0 12px}#back button{background:var(--pink);color:#fff;border-radius:14px;min-height:44px;padding:0 20px;font-weight:700}
+</style>
+<img id="still" src="i/still.jpg" alt="">
+<canvas id="c" tabindex="0" aria-label="מפה תלת־ממדית של שדרות דרום"></canvas>
+<div id="pins"></div>
+<div id="hd"><h1>שדרות דרום</h1><p>האקדמיה ותקומת ישראל</p></div>
+<div id="nt">הדמיה להמחשה בלבד</div>
+<div id="clock" hidden><b>דקה אחת</b><div><span id="mt">0</span> מטר מהרכבת</div></div>
+<aside id="card" hidden><img id="ci" alt=""><div><h2 id="ct"></h2><p id="cx"></p></div><button id="x" aria-label="סגירה">×</button></aside>
+<div id="tip" hidden></div>
+<nav id="bar" aria-label="שכבות וסיור">
+<button id="tour" class="go" aria-pressed="false">סיור בשכונה</button><button id="walk" aria-pressed="false">מהרכבת למכללה ברגל</button>
+<button data-l="edu" aria-pressed="false"><span style="background:#e5127d"></span>חינוך<i></i></button><button data-l="com" aria-pressed="false"><span style="background:#0d6b66"></span>קהילה<i></i></button><button data-l="rel" aria-pressed="false"><span style="background:#1d9fdc"></span>דת<i></i></button>
+<button id="day" aria-pressed="false">לילה</button><button id="home">מבט על</button></nav>
+<div id="back" hidden><p>התצוגה התלת־ממדית נעצרה. זה קורה כשהמחשב עמוס.</p><button>פתיחת המפה מחדש</button></div>
+<div id="ld"><b>פותחים את המפה</b></div>
+<script>addEventListener('error',e=>{if(window.__m||(e.target&&e.target.tagName==='IMG'))return;document.body.classList.add('lost');document.getElementById('ld').classList.add('bye');const b=document.getElementById('back');b.hidden=false;b.querySelector('button').onclick=()=>location.reload()},true)</script>
+<script src="app.js"></script>
+</body></html>
